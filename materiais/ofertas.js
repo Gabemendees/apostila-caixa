@@ -1,3 +1,4 @@
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var u=new URL(a.href,location.href);if(!['materiais.apostilacaixa.site','compra.apostilacaixa.site','eliteconcurso.com.br'].includes(u.hostname))return;new URLSearchParams(location.search).forEach(function(v,k){if(k!=='video'&&!u.searchParams.has(k))u.searchParams.set(k,v)});a.href=u.href},true);
 (() => {
   'use strict';
   const route = new URLSearchParams(location.search).get('video');
@@ -107,7 +108,7 @@
     initWiapyUpsell({
       linkUrl: discount ? data.downsellCheckout : data.checkout, linkText: 'SIM, EU ACEITO ESSA OFERTA',
       styles: {backgroundColor:'#00cf60',hoverBackgroundColor:'#00b85a',fontSize:'16px',borderRadius:'10px'},
-      refusalLinkUrl: 'https://materiais.apostilacaixa.site/',
+      refusalLinkUrl:(()=>{const u=new URL(location.href);u.searchParams.delete('video');u.hash='';return u.href;})(),
       refusalLinkText: discount ? 'Não, recusar essa oferta' : 'NÃO QUERO ESTA OFERTA', refusalLinkColor: discount ? '#555555' : '#e40035'
     });
   }
