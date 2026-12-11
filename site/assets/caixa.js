@@ -32,7 +32,7 @@
     }
     button.addEventListener('click', event => {
       event.preventDefault();
-      const checkout = new URL('https://apostilacaixa.site/#ofertas');
+      const checkout = new URL('https://pay.wiapy.com/gddBgOto5ZA');
       for (const [key, value] of new URLSearchParams(location.search)) {
         if (/^(utm_(source|medium|campaign|content|term|id)|fbclid|gclid|src|sck)$/.test(key)) checkout.searchParams.set(key, value);
       }

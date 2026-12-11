@@ -1,0 +1,1 @@
+const acessos={"apostila":"https://drive.google.com/drive/folders/1WO8LAsZTYUu8Q6vZnWSuk21eNE9upTCC","audiobook":"?video=audiobook","mapas":"?video=mapas-mentais"};document.querySelectorAll('[data-access]').forEach(a=>{a.href=acessos[a.dataset.access]});
